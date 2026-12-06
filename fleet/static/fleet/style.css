@@ -1,0 +1,493 @@
+
+/* =========================================
+   RAHA PREMIUM LORRY TRACKER
+   MAIN DASHBOARD STYLING
+========================================= */
+
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0d1915;
+    color: #f4f5f4;
+    min-height: 100vh;
+}
+
+
+/* 2. MAIN DASHBOARD */
+
+.dashboard {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    padding: 18px;
+}
+
+
+/* 3. HEADER SECTION */
+
+.top-header {
+    width: 100%;
+    margin-bottom: 23px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.top-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f4f3ed;
+    margin-bottom: 10px;
+    letter-spacing: -0.8px;
+}
+
+.top-header p {
+    color: #8faeaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* 4. DELIVERY FILTER */
+
+.filter-section {
+    width: 225px;
+    flex-shrink: 0;
+}
+
+.filter-section label {
+    display: block;
+    font-size: 13px;
+    color: #91b5b2;
+    margin-bottom: 8px;
+}
+
+.filter-section select {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #101c18;
+    border: 1px solid #2a3b34;
+    border-radius: 9px;
+    color: #f4f5f4;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.filter-section select:focus {
+    border-color: #eabb20;
+}
+
+
+/* 5. STATISTICS CARDS */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: #17241f;
+    border: 1px solid #293b34;
+    border-radius: 11px;
+    padding: 14px 16px;
+    min-height: 80px;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #b99a2d;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #f4f5f4;
+    margin-bottom: 4px;
+}
+
+.stat-card p {
+    color: #9bb5b0;
+    font-size: 13px;
+}
+
+
+/* Highlighted deliveries card */
+
+.stat-card.highlight {
+    background-color: #edbd20;
+    border-color: #edbd20;
+}
+
+.stat-card.highlight h2 {
+    color: #17160f;
+}
+
+.stat-card.highlight p {
+    color: #443914;
+}
+
+
+/* Low fuel warning card */
+
+.stat-card.fuel-warning h2 {
+    color: #ff913d;
+}
+
+
+/* 6. FLEET MANAGEMENT PANEL */
+
+.fleet-section {
+    background-color: #17241f;
+    border: 1px solid #2b3b34;
+    border-radius: 11px;
+    padding: 16px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+/* Fleet heading and add button */
+
+.fleet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.fleet-header h2 {
+    font-size: 19px;
+    color: #f2f4f1;
+    font-weight: 700;
+}
+
+
+/* 7. ADD LORRY BUTTON */
+
+.add-btn {
+    background-color: #edbd20;
+    color: #17160f;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.add-btn:hover {
+    background-color: #ffd447;
+    transform: translateY(-2px);
+}
+
+
+/* 8. TABLE CONTAINER */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* Fleet table */
+
+.fleet-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 850px;
+}
+
+
+/* Table headings */
+
+.fleet-table thead th {
+    padding: 12px 8px;
+    color: #8eaeaa;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #304039;
+}
+
+
+/* Table rows */
+
+.fleet-table tbody tr {
+    border-bottom: 1px solid #304039;
+    transition: background 0.3s ease;
+}
+
+.fleet-table tbody tr:hover {
+    background-color: #1e3028;
+}
+
+
+/* Table cells */
+
+.fleet-table tbody td {
+    padding: 12px 8px;
+    font-size: 14px;
+    color: #f0f2f0;
+    white-space: nowrap;
+}
+
+
+/* Lorry registration number */
+
+.lorry-number {
+    font-weight: 800;
+}
+
+
+/* Bales delivered */
+
+.bales {
+    font-weight: 800;
+}
+
+
+/* 9. FUEL LEVEL INDICATORS */
+
+.fuel-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fuel-bar {
+    width: 112px;
+    height: 10px;
+    background-color: #2b3b34;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fuel-level {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* Normal fuel level */
+
+.fuel-level.green {
+    background-color: #69cba1;
+}
+
+
+/* Low fuel level */
+
+.fuel-level.orange {
+    background-color: #ff913d;
+}
+
+.fuel-container span {
+    font-weight: 700;
+    font-size: 14px;
+    color: #f1f4f1;
+}
+
+
+/* 10. LORRY STATUS LABELS */
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* On the road */
+
+.status.on-road {
+    background-color: #70cda5;
+    color: #10271d;
+}
+
+
+/* Offloading */
+
+.status.offloading {
+    border: 1px solid #34473e;
+    color: #e6ece8;
+    background-color: transparent;
+}
+
+
+/* Parked */
+
+.status.parked {
+    border: 1px solid #34473e;
+    color: #e6ece8;
+    background-color: transparent;
+}
+
+
+/* 11. UPDATE BUTTON */
+
+.update-btn {
+    background-color: transparent;
+    border: 1px solid #34463d;
+    border-radius: 9px;
+    padding: 9px 14px;
+    color: #f3f4f2;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.update-btn:hover {
+    background-color: #edbd20;
+    border-color: #edbd20;
+    color: #15170f;
+}
+
+
+/* 12. TABLE DESCRIPTION */
+
+.table-note {
+    font-size: 12px;
+    color: #8eaaa5;
+    padding-top: 12px;
+    line-height: 1.5;
+}
+
+
+/* 13. FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    color: #76928b;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+   TABLETS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .filter-section {
+        width: 190px;
+    }
+
+}
+
+
+/* =========================================
+   15. MOBILE PHONES
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .dashboard {
+        padding: 12px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .top-header h1 {
+        font-size: 25px;
+    }
+
+    .top-header p {
+        font-size: 13px;
+    }
+
+    .filter-section {
+        width: 100%;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 12px;
+        min-height: 75px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .fleet-section {
+        padding: 12px;
+    }
+
+    .fleet-header h2 {
+        font-size: 17px;
+    }
+
+    .add-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .fleet-table {
+        min-width: 850px;
+    }
+
+    .footer {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   16. SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .top-header h1 {
+        font-size: 22px;
+    }
+
+}

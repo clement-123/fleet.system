@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raha Premium - Lorry Tracker</title>
+    <link rel="stylesheet" href="{% static 'fleet/style.css' %}">
+</head>
+<body>
+    <main class="dashboard">
+        <header class="top-header">
+            <div class="header-content">
+                <div>
+                    <h1>Raha Premium</h1>
+                    <p>Lorry tracker for Kutus, Kirinyaga. See fleet status, fuel, location, and deliveries.</p>
+                </div>
+                <nav>
+                    <a href="{% url 'delivery_create' %}">Record delivery</a>
+                    <a href="{% url 'fuel_create' %}">Record fuel</a>
+                    <a href="{% url 'location_create' %}">Update location</a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="update-btn" type="submit">Sign out</button>
+                    </form>
+                </nav>
+            </div>
+            <form method="get" class="filter-section">
+                <label for="delivery-filter">Show deliveries for</label>
+                <select id="delivery-filter" name="period">
+                    <option value="all" {% if period == "all" %}selected{% endif %}>All time</option>
+                    <option value="today" {% if period == "today" %}selected{% endif %}>Today</option>
+                    <option value="week" {% if period == "week" %}selected{% endif %}>This week</option>
+                    <option value="month" {% if period == "month" %}selected{% endif %}>This month</option>
+                </select>
+                <button class="update-btn" type="submit">Apply</button>
+            </form>
+        </header>
+
+        {% for message in messages %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+
+        <section class="stats-container">
+            <div class="stat-card highlight">
+                <h2>{{ total_bales }}</h2>
+                <p>bales delivered</p>
+            </div>
+            <div class="stat-card">
+                <h2>{{ lorries|length }}</h2>
+                <p>lorries in fleet</p>
+            </div>
+            <div class="stat-card">
+                <h2>{{ on_road }}</h2>
+                <p>on the road now</p>
+            </div>
+            <div class="stat-card fuel-warning">
+                <h2>{{ low_fuel }}</h2>
+                <p>low on fuel (under 25%)</p>
+            </div>
+        </section>
+
+        <section class="fleet-section">
+            <div class="fleet-header">
+                <h2>Fleet</h2>
+            </div>
+            <div class="table-container">
+                <table class="fleet-table">
+                    <thead>
+                        <tr>
+                            <th>Lorry</th>
+                            <th>Driver</th>
+                            <th>Location</th>
+                            <th>Fuel</th>
+                            <th>Status</th>
+                            <th>Bales</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lorry in lorries %}
+                            <tr>
+                                <td class="lorry-number">{{ lorry.registration_number }}</td>
+                                <td>{{ lorry.driver_profile.user.get_full_name|default:lorry.driver_profile.user.username|default:"Unassigned" }}</td>
+                                <td>{{ lorry.current_location }}</td>
+                                <td>
+                                    <div class="fuel-container">
+                                        <div class="fuel-bar">
+                                            <div class="fuel-level {% if lorry.is_low_fuel %}orange{% else %}green{% endif %}"
+                                                 style="width: {{ lorry.fuel_level }}%"></div>
+                                        </div>
+                                        <span>{{ lorry.fuel_level }}%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status {% if lorry.status == 'road' %}on-road{% elif lorry.status == 'offloading' %}offloading{% else %}parked{% endif %}">
+                                        {{ lorry.get_status_display }}
+                                    </span>
+                                </td>
+                                <td class="bales">{{ lorry.bales|default_if_none:"0" }}</td>
+                                <td><a class="update-btn" href="{% url 'location_create' %}">Update</a></td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="7">No active lorries to display.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Locations and fuel are entered by hand. Record updates when a driver reports in.</p>
+        </section>
+
+        <section class="fleet-section">
+            <h2>Deliveries by destination</h2>
+            {% for item in by_dest %}
+                <p>{{ item.destination__name }} — {{ item.total }} bales ({{ item.pct }}%)</p>
+            {% empty %}
+                <p>No deliveries for this period.</p>
+            {% endfor %}
+        </section>
+
+        <section class="fleet-section">
+            <h2>Recent deliveries</h2>
+            <div class="table-container">
+                <table class="fleet-table">
+                    <thead>
+                        <tr><th>Date</th><th>Lorry</th><th>Driver</th><th>Destination</th><th>Bales</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for delivery in recent %}
+                            <tr>
+                                <td>{{ delivery.delivered_at|date:"Y-m-d H:i" }}</td>
+                                <td>{{ delivery.trip.lorry.registration_number }}</td>
+                                <td>{{ delivery.trip.driver.get_full_name|default:delivery.trip.driver.username }}</td>
+                                <td>{{ delivery.destination.name }}</td>
+                                <td class="bales">{{ delivery.bales }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="5">No deliveries recorded yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Raha Premium Lorry Management System &copy; 2026</p>
+        </footer>
+    </main>
+</body>
+</html>
